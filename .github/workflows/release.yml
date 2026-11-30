@@ -32,13 +32,13 @@ jobs:
           just: "false"
 
       # goreleaser shells out to syft to produce the SBOMs.
-      - uses: anchore/sbom-action/download-syft@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
       # cosign-release is pinned deliberately. Pinning the action by SHA says
       # nothing about the binary it downloads, which defaults to the newest
       # release: v0.1.0 was signed by a cosign that had changed sign-blob's
       # flags since this config was written, and the release failed on the tag.
       # Bump this by hand; dependabot only tracks the action ref above it.
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v3.10.1
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v3.10.1
         with:
           cosign-release: v3.1.3
 
@@ -106,7 +106,7 @@ jobs:
           sbom: true
           provenance: mode=max
 
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v3.10.1
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v3.10.1
         with:
           cosign-release: v3.1.3
 
@@ -190,7 +190,7 @@ jobs:
           digest=$(awk '/^Digest:/ {print $2}' push.log)
           echo "digest=${digest}" >> "$GITHUB_OUTPUT"
 
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v3.10.1
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v3.10.1
         with:
           cosign-release: v3.1.3
 
