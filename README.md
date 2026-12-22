@@ -12,6 +12,11 @@ cannot: which process died, how much memory it held at the moment the kernel
 chose it, what the memory curve looked like on the way there, and what else was
 in the container when it happened.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+  <img alt="A kprobe on oom_kill_process feeds a detector; the report assembler joins the kill with the cgroup memory trajectory, the victim process and the pod identity from a node-scoped informer, then serves the report over HTTP." src="docs/assets/architecture.svg">
+</picture>
+
 **📖 [Full documentation](https://ethan-kane-ops.github.io/k8s-pod-oom-oracle/)**
 
 ![oom-oracle explaining an OOM kill and browsing a node's kills live](docs/assets/demo.gif)

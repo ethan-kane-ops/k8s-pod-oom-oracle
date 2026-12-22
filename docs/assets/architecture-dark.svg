@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 532" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="k8s-pod-oom-oracle-architecture-dark-title k8s-pod-oom-oracle-architecture-dark-desc" id="k8s-pod-oom-oracle-architecture-dark-root">
+<title id="k8s-pod-oom-oracle-architecture-dark-title">oom-oracle: from a kernel OOM kill to a pod-level report</title>
+<desc id="k8s-pod-oom-oracle-architecture-dark-desc">A kprobe on oom_kill_process feeds the detector; the report assembler joins the kill event with the cgroup memory trajectory, the victim process read from procfs, and the pod identity resolved by a node-scoped informer, then stores the report in memory and serves it over HTTP to the inspect and watch commands.</desc>
+<defs>
+      <style>#k8s-pod-oom-oracle-architecture-dark-root { font-family: 'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif; color: #e8e9e6; }
+      #k8s-pod-oom-oracle-architecture-dark-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#k8s-pod-oom-oracle-architecture-dark-root .diagram-container { overflow-x: visible; }
+}</style><marker id="k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9d9f9a"/></marker><marker id="k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a9c4a0"/></marker><marker id="k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8fb2cf"/></marker></defs>
+<rect width="960" height="532" fill="#131316"/>
+<rect x="40" y="24" width="176" height="104" rx="8" fill="#e8e9e6" stroke="rgba(232,233,230,0.14)" stroke-width="0.8" fill-opacity="0.02"/>
+<rect x="52" y="28" width="80" height="12" rx="2" fill="#131316"/>
+<text x="92.0" y="37" fill="#878a84" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">LINUX KERNEL</text>
+<rect x="272" y="24" width="640" height="360" rx="8" fill="#e8e9e6" stroke="rgba(232,233,230,0.14)" stroke-width="0.8" fill-opacity="0.02"/>
+<rect x="284" y="28" width="197" height="12" rx="2" fill="#131316"/>
+<text x="382.5" y="37" fill="#878a84" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">OOM-ORACLE DAEMONSET, ONE PER NODE</text>
+<path d="M 200,76 H 288" fill="none" stroke="#9d9f9a" stroke-width="1.2" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow)"/>
+<rect x="219.0" y="56" width="50" height="12" rx="2" fill="#131316"/>
+<text x="244" y="65" fill="#878a84" font-size="8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">RINGBUF</text>
+<path d="M 432,76 H 520" fill="none" stroke="#9d9f9a" stroke-width="1.2" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow)"/>
+<rect x="443.0" y="56" width="66" height="12" rx="2" fill="#131316"/>
+<text x="476" y="65" fill="#878a84" font-size="8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">KILL EVENT</text>
+<path d="M 432,148 H 520" fill="none" stroke="#9d9f9a" stroke-width="1.2" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow)"/>
+<rect x="443.0" y="128" width="66" height="12" rx="2" fill="#131316"/>
+<text x="476" y="137" fill="#878a84" font-size="8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">TRAJECTORY</text>
+<path d="M 432,220 H 520" fill="none" stroke="#9d9f9a" stroke-width="1.2" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow)"/>
+<rect x="454.0" y="200" width="44" height="12" rx="2" fill="#131316"/>
+<text x="476" y="209" fill="#878a84" font-size="8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">VICTIM</text>
+<path d="M 664,148 H 752" fill="none" stroke="#9d9f9a" stroke-width="1.2" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow)"/>
+<rect x="686.0" y="128" width="44" height="12" rx="2" fill="#131316"/>
+<text x="708" y="137" fill="#878a84" font-size="8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">REPORT</text>
+<path d="M 592,304 V 248" fill="none" stroke="#a9c4a0" stroke-width="1.6" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow-accent)"/>
+<rect x="601.5" y="268" width="77" height="12" rx="2" fill="#131316"/>
+<text x="640" y="277" fill="#a9c4a0" font-size="8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">POD IDENTITY</text>
+<path d="M 200,332 H 520" fill="none" stroke="#8fb2cf" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow-link)"/>
+<rect x="321.5" y="312" width="77" height="12" rx="2" fill="#131316"/>
+<text x="360" y="321" fill="#8fb2cf" font-size="8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">LIST + WATCH</text>
+<path d="M 824,176 V 416" fill="none" stroke="#9d9f9a" stroke-width="1.2" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow)"/>
+<rect x="832.0" y="292" width="88" height="12" rx="2" fill="#131316"/>
+<text x="876" y="301" fill="#878a84" font-size="8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">GET /v1/events</text>
+<rect x="56" y="48" width="144" height="56" rx="6" fill="#131316"/>
+<rect x="56" y="48" width="144" height="56" rx="6" fill="#e8e9e6" stroke="#878a84" stroke-width="1" fill-opacity="0.06"/>
+<rect x="64" y="54" width="31" height="12" rx="2" fill="none" stroke="#9d9f9a" stroke-opacity="0.5" stroke-width="0.8"/>
+<text x="79.5" y="63" fill="#9d9f9a" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">EBPF</text>
+<text x="128.0" y="80.0" fill="#e8e9e6" font-size="12" font-weight="600" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">eBPF kprobe</text>
+<text x="128.0" y="94.0" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle">oom_kill_process</text>
+<rect x="288" y="48" width="144" height="56" rx="6" fill="#131316"/>
+<rect x="288" y="48" width="144" height="56" rx="6" fill="#1a1b1f" stroke="#e8e9e6" stroke-width="1"/>
+<rect x="296" y="54" width="28" height="12" rx="2" fill="none" stroke="#9d9f9a" stroke-opacity="0.5" stroke-width="0.8"/>
+<text x="310.0" y="63" fill="#9d9f9a" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">DET</text>
+<text x="360.0" y="80.0" fill="#e8e9e6" font-size="12" font-weight="600" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Detector</text>
+<text x="360.0" y="94.0" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle">ebpf · poller fallback</text>
+<rect x="288" y="120" width="144" height="56" rx="6" fill="#131316"/>
+<rect x="288" y="120" width="144" height="56" rx="6" fill="#1a1b1f" stroke="#e8e9e6" stroke-width="1"/>
+<rect x="296" y="126" width="28" height="12" rx="2" fill="none" stroke="#9d9f9a" stroke-opacity="0.5" stroke-width="0.8"/>
+<text x="310.0" y="135" fill="#9d9f9a" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">SAM</text>
+<text x="360.0" y="152.0" fill="#e8e9e6" font-size="12" font-weight="600" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Cgroup sampler</text>
+<text x="360.0" y="166.0" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle">usage · limits · PSI</text>
+<rect x="288" y="192" width="144" height="56" rx="6" fill="#131316"/>
+<rect x="288" y="192" width="144" height="56" rx="6" fill="#1a1b1f" stroke="#e8e9e6" stroke-width="1"/>
+<rect x="296" y="198" width="31" height="12" rx="2" fill="none" stroke="#9d9f9a" stroke-opacity="0.5" stroke-width="0.8"/>
+<text x="311.5" y="207" fill="#9d9f9a" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">PROC</text>
+<text x="360.0" y="224.0" fill="#e8e9e6" font-size="12" font-weight="600" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">procfs reader</text>
+<text x="360.0" y="238.0" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle">cmdline · siblings</text>
+<rect x="520" y="48" width="144" height="200" rx="6" fill="#131316"/>
+<rect x="520" y="48" width="144" height="200" rx="6" fill="#a9c4a0" stroke="#a9c4a0" stroke-width="1" fill-opacity="0.12"/>
+<rect x="528" y="54" width="28" height="12" rx="2" fill="none" stroke="#a9c4a0" stroke-opacity="0.5" stroke-width="0.8"/>
+<text x="542.0" y="63" fill="#a9c4a0" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">ASM</text>
+<text x="592.0" y="152.0" fill="#e8e9e6" font-size="12" font-weight="600" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Report assembler</text>
+<text x="592.0" y="166.0" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle">one report per kill</text>
+<rect x="752" y="120" width="144" height="56" rx="6" fill="#131316"/>
+<rect x="752" y="120" width="144" height="56" rx="6" fill="#e8e9e6" stroke="#9d9f9a" stroke-width="1" fill-opacity="0.05"/>
+<rect x="760" y="126" width="36" height="12" rx="2" fill="none" stroke="#9d9f9a" stroke-opacity="0.5" stroke-width="0.8"/>
+<text x="778.0" y="135" fill="#9d9f9a" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+<text x="824.0" y="152.0" fill="#e8e9e6" font-size="12" font-weight="600" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Store + HTTP API</text>
+<text x="824.0" y="166.0" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle">in-memory · :9090</text>
+<rect x="520" y="304" width="144" height="56" rx="6" fill="#131316"/>
+<rect x="520" y="304" width="144" height="56" rx="6" fill="#1a1b1f" stroke="#e8e9e6" stroke-width="1"/>
+<rect x="528" y="310" width="28" height="12" rx="2" fill="none" stroke="#9d9f9a" stroke-opacity="0.5" stroke-width="0.8"/>
+<text x="542.0" y="319" fill="#9d9f9a" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">COR</text>
+<text x="592.0" y="336.0" fill="#e8e9e6" font-size="12" font-weight="600" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Pod correlator</text>
+<text x="592.0" y="350.0" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle">cgroup path to pod</text>
+<rect x="56" y="304" width="144" height="56" rx="6" fill="#131316"/>
+<rect x="56" y="304" width="144" height="56" rx="6" fill="#e8e9e6" stroke="rgba(232,233,230,0.3)" stroke-width="1" fill-opacity="0.03"/>
+<rect x="64" y="310" width="28" height="12" rx="2" fill="none" stroke="#9d9f9a" stroke-opacity="0.5" stroke-width="0.8"/>
+<text x="78.0" y="319" fill="#9d9f9a" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">K8S</text>
+<text x="128.0" y="336.0" fill="#e8e9e6" font-size="12" font-weight="600" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">API server</text>
+<text x="128.0" y="350.0" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle">pods on this node</text>
+<rect x="752" y="416" width="144" height="56" rx="6" fill="#131316"/>
+<rect x="752" y="416" width="144" height="56" rx="6" fill="#1a1b1f" stroke="#e8e9e6" stroke-width="1"/>
+<rect x="760" y="422" width="28" height="12" rx="2" fill="none" stroke="#9d9f9a" stroke-opacity="0.5" stroke-width="0.8"/>
+<text x="774.0" y="431" fill="#9d9f9a" font-size="7" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">CLI</text>
+<text x="824.0" y="448.0" fill="#e8e9e6" font-size="12" font-weight="600" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">oom-oracle</text>
+<text x="824.0" y="462.0" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" text-anchor="middle">inspect · watch</text>
+<text x="56" y="196" fill="#9d9f9a" font-size="14" font-style="italic" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif">Kubernetes stops at</text>
+<text x="56" y="214" fill="#9d9f9a" font-size="14" font-style="italic" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif">OOMKilled. This</text>
+<text x="56" y="232" fill="#9d9f9a" font-size="14" font-style="italic" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif">names the process</text>
+<text x="56" y="250" fill="#9d9f9a" font-size="14" font-style="italic" font-family="'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif">and the pod.</text>
+<line x1="40" y1="492" x2="920" y2="492" stroke="rgba(232,233,230,0.12)" stroke-width="0.8"/>
+<text x="40" y="512" fill="#9d9f9a" font-size="8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" letter-spacing="0.14em">LEGEND</text>
+<path d="M 120,508 H 148" fill="none" stroke="#a9c4a0" stroke-width="1.6" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow-accent)"/>
+<text x="156" y="511" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace">pod identity join</text>
+<path d="M 300,508 H 328" fill="none" stroke="#9d9f9a" stroke-width="1.2" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow)"/>
+<text x="336" y="511" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace">data flow</text>
+<path d="M 480,508 H 508" fill="none" stroke="#8fb2cf" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#k8s-pod-oom-oracle-architecture-dark-k8s-pod-oom-oracle-architecture-dark-arrow-link)"/>
+<text x="516" y="511" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace">external call</text>
+<rect x="660" y="502" width="20" height="12" rx="3" fill="#a9c4a0" stroke="#a9c4a0" fill-opacity="0.12"/>
+<text x="688" y="511" fill="#9d9f9a" font-size="9" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace">kernel kill to pod-level report</text>
+</svg>
